@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/linlink-react/static/css/main.9eda67ff.css",
-    "main.js": "/linlink-react/static/js/main.04a241ec.js",
+    "main.css": "/linlink-react/static/css/main.b880f80c.css",
+    "main.js": "/linlink-react/static/js/main.475bf597.js",
     "static/js/453.158c85d8.chunk.js": "/linlink-react/static/js/453.158c85d8.chunk.js",
     "index.html": "/linlink-react/index.html",
-    "main.9eda67ff.css.map": "/linlink-react/static/css/main.9eda67ff.css.map",
-    "main.04a241ec.js.map": "/linlink-react/static/js/main.04a241ec.js.map",
+    "main.b880f80c.css.map": "/linlink-react/static/css/main.b880f80c.css.map",
+    "main.475bf597.js.map": "/linlink-react/static/js/main.475bf597.js.map",
     "453.158c85d8.chunk.js.map": "/linlink-react/static/js/453.158c85d8.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.9eda67ff.css",
-    "static/js/main.04a241ec.js"
+    "static/css/main.b880f80c.css",
+    "static/js/main.475bf597.js"
   ]
 }
