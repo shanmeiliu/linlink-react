@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from 'react';
 
-function Timer() {
+function Timer({ paused, onExpire }) {
   const [countdown, setCountdown] = useState(300);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
-    if (started) {
+    if (started && !paused) {
       const timer = setInterval(() => {
         setCountdown(prev => {
           if (prev === 0) {
             clearInterval(timer);
-            alert("You ran out of time :(");
-            window.location.reload();
+            setTimeout(onExpire, 0);
             return 0;
           }
           return prev - 1;
@@ -20,7 +19,7 @@ function Timer() {
 
       return () => clearInterval(timer);
     }
-  }, [started]);
+  }, [started, paused, onExpire]);
 
   useEffect(() => {
     const handleStart = () => setStarted(true);

@@ -23,9 +23,6 @@ const judgeSame = (obj1, obj2, n, board, doAlert = true) => {
 
   // Step 1: Check if the two images are the same
   if (obj1.src !== obj2.src) {
-    if (doAlert) 
-      alert("Not the same image"); 
-    
     return -1  
   };
 
@@ -232,27 +229,35 @@ const handleHealth = (board, gameState, imgSet, setGameState) => {
   }
 }
 
-function GameBoard({ gameState, setGameState, soundEnabled, nextRound }) {
+function GameBoard({ gameState, setGameState, soundEnabled, nextRound, customImages }) {
+  const [feedback, setFeedback] = useState('');
+  useEffect(() => { if (!feedback) return; const timeout = setTimeout(() => setFeedback(''), 2500); return () => clearTimeout(timeout); }, [feedback]);
   const clickSound = new Audio(`${process.env.PUBLIC_URL}/llk-sound/678248mouse-click-sound-AudioTrimmer.mp3`);
 
   const imgSet = useMemo(() => {
+    if (customImages && customImages.length) return customImages;
     const set = [];
     for (let i = 0; i < gameState.img_num; i++) {
       set.push(`${gameState.imgdir}charmaine_${i}${gameState.img_format}`);
     }
     return set;
-  }, [gameState]);
+  }, [gameState, customImages]);
 
   const generateBoard = useCallback(() => {
     const board = [];
+    const tiles = [];
+    for (let i = 0; i < gameState.n * gameState.n / 2; i++) {
+      const image = imgSet[i % imgSet.length];
+      tiles.push(image, image);
+    }
+    shuffleArray(tiles);
     for (let i = 0; i < gameState.n + 2; i++) {
       const row = [];
       for (let j = 0; j < gameState.n + 2; j++) {
         if (i === 0 || j === 0 || i === gameState.n + 1 || j === gameState.n + 1) {
           row.push(`${gameState.imgdir}image.png`);
         } else {
-          const randomIndex = Math.floor(Math.random() * imgSet.length);
-          row.push(imgSet[randomIndex]);
+          row.push(tiles.pop());
         }
       }
       board.push(row);
@@ -295,20 +300,22 @@ function GameBoard({ gameState, setGameState, soundEnabled, nextRound }) {
 
       const res = judgeSame(gameState.obj1, e.target, gameState.n, board);
       if (res === 0) {
-        alert("Sorry they don't match in 3 straight lines.");
+        setFeedback('These tiles need a clear path with no more than two turns.');
       }
+      if (res === -1) setFeedback('Those pictures are different. Try another pair.');
       if (res === 1) {
+        setFeedback('');
         const newBoard = [...board];
         const row2 = Math.floor(gameState.obj1.id / (gameState.n + 2));
         const col2 = gameState.obj1.id % (gameState.n + 2);
         newBoard[row2][col2] = `${gameState.imgdir}image.png`;
         newBoard[row][col] = `${gameState.imgdir}image.png`;
         setBoard(newBoard);
+        if (!judgeInProgress(newBoard, gameState.n, gameState.imgdir)) { nextRound(); return; }
       }
     }
 
     if (!judgeInProgress(board, gameState.n, gameState.imgdir)) {
-      alert("Congratulations! You've completed this round!");
       nextRound();
       return
     }
@@ -329,6 +336,7 @@ function GameBoard({ gameState, setGameState, soundEnabled, nextRound }) {
 
   return (
     <div id="llk_layout">
+      <div className="game-feedback" role="status" aria-live="polite">{feedback}</div>
       {board.slice(0,8).map((row, i) => (
         <div key={i} className="llk_row">
           {row.map((src, j) => {
@@ -338,7 +346,7 @@ function GameBoard({ gameState, setGameState, soundEnabled, nextRound }) {
               <img
                 key={id}
                 id={id}
-                src={`${process.env.PUBLIC_URL}/${src}`}
+                src={src.startsWith('data:') ? src : `${process.env.PUBLIC_URL}/${src}`}
                 className={isBorder ? '' : 'llk_layout_img'}
                 style={isBorder ? { width: 0, height: 0, display: 'none' } : {}}
                 alt=""

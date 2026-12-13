@@ -80,3 +80,20 @@ h1 em { font-weight: 600; color: #d18b6e; }
 .board-scale { width: calc(100% * var(--board-zoom, 1)); flex: 0 0 auto; }
 .game-area:fullscreen .board-scale, .game-area.is-expanded .board-scale { width: calc(min(100%, 100vh - 250px) * var(--board-zoom, 1)); }
 @media (max-width: 520px) { .game-area:fullscreen .board-scale, .game-area.is-expanded .board-scale { width: calc(min(100%, 100vh - 220px) * var(--board-zoom, 1)); } }
+.photo-settings { margin-top: 32px; border-top: 1px solid #dcded2; }
+.photo-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+.photo-buttons button, .upload-button { border: 1px solid #c9d4c8; border-radius: 99px; padding: 9px 13px; background: transparent; color: #315b49; font-size: 12px; font-weight: 700; cursor: pointer; }
+.photo-buttons button[aria-pressed="true"] { background: #315c49; color: #fff; border-color: #315c49; }
+.upload-button { display: inline-block; margin-top: 10px; border-color: #d18b6e; color: #a75f46; }
+.upload-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload-button:focus-within { outline: 3px solid #dc825e; outline-offset: 3px; }
+.photo-settings p { color: #78877b; font-size: 12px; line-height: 1.5; margin: 10px 0; }
+.clear-photos { border: 0; padding: 0; background: none; color: #a75f46; text-decoration: underline; cursor: pointer; font-size: 12px; }
+.game-card { position: relative; }
+.game-feedback { min-height: 1.5em; color: #f7dfbd; font-size: 12px; text-align: center; margin-bottom: 4px; }
+.result-overlay { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: #173829d9; border-radius: inherit; }
+.result-card { max-width: 340px; text-align: center; padding: 34px; background: #f5f2e9; color: #315c49; border-radius: 16px; box-shadow: 0 18px 45px #112a2280; }
+.result-star { font-size: 35px; color: #d18b6e; }
+.result-card h3 { margin: 10px 0; font: 600 28px 'Playfair Display', Georgia, serif; }
+.result-card p { font-size: 14px; color: #78877b; line-height: 1.6; }
+.result-card button { border: 0; border-radius: 99px; padding: 12px 22px; background: #315c49; color: white; font-weight: 700; cursor: pointer; }
