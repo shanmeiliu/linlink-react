@@ -1,83 +1,82 @@
-/* App.css */
+:root { color: #263e36; background: #f5f2e9; }
+.app-shell { max-width: 1600px; margin: auto; padding: 0 6%; }
+.topbar { height: 96px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dcded2; }
+.brand { display: flex; align-items: center; gap: 11px; color: #254b3d; text-decoration: none; font-size: 20px; line-height: .9; font-weight: 700; letter-spacing: .1em; }
+.brand > span > span { color: #d88767; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #315e4b; color: #f6e7bf; font-size: 28px; }
+.brand small { display: block; margin-top: 7px; color: #839087; font-size: 7px; letter-spacing: .2em; }
+.topbar-right { display: flex; align-items: center; gap: 30px; }
+.edition, .eyebrow, .section-label, .board-topline, .board-bottomline, .card-label, .card-footer, .site-footer { font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.edition { color: #87958b; }
+.sound-toggle { border: 1px solid #c9d4c8; border-radius: 99px; padding: 10px 15px; color: #315b49; background: transparent; font-size: 10px; font-weight: 700; letter-spacing: .08em; cursor: pointer; }
+.sound-toggle span { font-size: 16px; margin-right: 5px; }
+.game-layout { display: grid; grid-template-columns: minmax(270px, .8fr) minmax(450px, 1.2fr); gap: 8%; align-items: center; padding: 65px 0 70px; }
+.intro { max-width: 440px; }
+.eyebrow { color: #bd795f; display: flex; align-items: center; gap: 9px; }
+.eyebrow span, .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #db9677; display: inline-block; }
+h1 { font: 700 clamp(42px, 4.2vw, 67px)/1.08 'Playfair Display', Georgia, serif; letter-spacing: -.045em; margin: 22px 0; }
+h1 em { font-weight: 600; color: #d18b6e; }
+.title-dot { color: #d18b6e; }
+.intro-copy { color: #78877b; line-height: 1.8; max-width: 330px; font-size: 15px; }
+.instructions { margin-top: 44px; border-top: 1px solid #dcded2; }
+.section-label { display: flex; justify-content: space-between; padding: 20px 0 12px; color: #718176; }
+.section-label span { color: #d18b6e; font-size: 17px; }
+.instruction { display: flex; gap: 18px; margin: 16px 0; }
+.step-number { color: #d39478; font: italic 600 18px 'Playfair Display', Georgia, serif; }
+.instruction p { margin: 0; color: #8a978b; line-height: 1.65; font-size: 13px; }
+.instruction strong { color: #365245; font-size: 14px; }
+.tutorial-link { display: inline-block; margin-top: 16px; color: #b76f55; font-size: 12px; font-weight: 700; text-decoration: none; border-bottom: 1px solid #d7ad9b; padding-bottom: 5px; }
+.tutorial-link span { margin-left: 9px; }
+.game-area { min-width: 0; }
+.board-topline, .board-bottomline { display: flex; justify-content: space-between; color: #96a397; font-size: 9px; padding: 0 4px 14px; }
+.board-bottomline { padding: 15px 4px 0; }
+.game-card { background: #315c49; border-radius: 20px; padding: 28px 30px 22px; box-shadow: 0 24px 55px #2a4d3b24, inset 0 1px #ffffff25; color: #f7f2e5; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.card-label { color: #b4c9b7; font-size: 9px; }
+.card-header h2 { font: 600 29px 'Playfair Display', Georgia, serif; margin: 5px 0 0; }
+.timer-box { text-align: right; }
+#timer { display: block; margin-top: 4px; color: #f5e7bf; font: 600 29px 'Playfair Display', Georgia, serif; font-variant-numeric: tabular-nums; }
+.board-frame { overflow: hidden; border-radius: 12px; background: #234c3b; padding: 22px; box-shadow: inset 0 2px 12px #17382970; }
+.board-scale { transition: transform .2s ease; }
+#llk_layout { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.llk_row { display: flex; width: 100%; justify-content: center; }
+.llk_layout_img { display: block; width: calc((100% - 30px) / 6); aspect-ratio: 1; object-fit: cover; margin: 3px; border: 3px solid #f5e9d5; border-radius: 7px; cursor: pointer; box-shadow: 0 3px 0 #17382980; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.llk_layout_img:hover { transform: translateY(-3px); border-color: #f4c89e; }
+.llk_layout_img[src$="image.png"] { opacity: 0; pointer-events: none; }
+.img_selected { border-color: #f2b680; box-shadow: 0 0 0 3px #f2b68080; transform: translateY(-3px); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; color: #bbd0bd; font-size: 9px; }
+.status-dot { background: #eab68e; margin-right: 6px; }
+.zoom-controls { display: flex; align-items: center; gap: 6px; }
+.zoom-controls span { margin-right: 5px; }
+.zoom-controls button { border: 1px solid #88a995; color: #f8f3e6; background: transparent; border-radius: 50%; width: 27px; height: 27px; cursor: pointer; font-size: 17px; line-height: 1; }
+.zoom-controls button:hover, .sound-toggle:hover { background: #ffffff20; }
+.site-footer { display: flex; justify-content: space-between; border-top: 1px solid #dcded2; padding: 22px 0; color: #a0aaa0; font-size: 9px; }
+@media (max-width: 850px) { .game-layout { grid-template-columns: 1fr; gap: 40px; padding: 45px 0; } .intro { max-width: 650px; } h1 br { display: none; } .instructions { margin-top: 28px; } .game-area { max-width: 650px; width: 100%; margin: auto; } }
+@media (max-width: 520px) { .app-shell { padding: 0 5%; } .topbar { height: 75px; } .edition, .board-topline span:last-child, .board-bottomline span:first-child, .zoom-controls span { display: none; } h1 { font-size: 42px; } .game-card { padding: 20px 15px 17px; border-radius: 15px; } .board-frame { padding: 10px; } .llk_layout_img { margin: 2px; border-width: 2px; border-radius: 5px; } .card-footer { font-size: 8px; } .site-footer { font-size: 8px; gap: 10px; } }
 
-body {
-    font-family: Arial, sans-serif;
-  }
-  
-  .split {
-    height: 100%;
-    width: 50%;
-    position: fixed;
-    z-index: 1;
-    top: 0;
-    overflow-x: hidden;
-    padding-top: 20px;
-  }
-  
-  .left {
-    left: 0;
-  }
-  
-  .right {
-    right: 0;
-  }
-  
-  #debug_info {
-    padding: 20px;
-  }
-  
-  #game_info {
-    margin-top: 20px;
-  }
-  
-  #llk_layout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-  }
-  
-  .llk_row {
-    display: flex;
-  }
-  
-  .llk_layout_img {
-    width: 50px;
-    height: 50px;
-    margin: 2px;
-    cursor: pointer;
-  }
-  
-  .img_selected {
-    border: 2px solid red;
-    margin: 0; /* Adjust margin to compensate for the border */
-  }
-  
-  #toggleSound {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 1000;
-  }
-  
-  #timer {
-    font-size: 24px;
-    font-weight: bold;
-  }
-  
-  a {
-    color: #0066cc;
-    text-decoration: none;
-  }
-  
-  a:hover {
-    text-decoration: underline;
-  }
-
-  .zoom-btn {
-    font-size: 18px;
-    padding: 10px;
-    margin: 5px;
-    cursor: pointer;
-  }
+.view-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
+.view-controls button { border: 1px solid #88a995; border-radius: 99px; padding: 7px 11px; background: transparent; color: #f7f2e5; font-size: 10px; font-weight: 700; letter-spacing: .04em; cursor: pointer; }
+.view-controls button:hover { background: #ffffff20; }
+.game-area.is-expanded { position: fixed; inset: 0; z-index: 100; max-width: none; width: 100%; padding: 24px; overflow: auto; background: #1c392deF; display: flex; flex-direction: column; align-items: center; justify-content: safe center; }
+.game-area.is-expanded .game-card, .game-area:fullscreen .game-card { width: min(100%, 800px); margin: auto; }
+.game-area.is-expanded .board-topline, .game-area.is-expanded .board-bottomline, .game-area:fullscreen .board-topline, .game-area:fullscreen .board-bottomline { display: none; }
+.game-area:fullscreen { overflow: auto; padding: 24px; background: #1c392d; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 520px) { .game-area.is-expanded, .game-area:fullscreen { padding: 12px; } }
+/* Let the board fill the available card width in every view. */
+#llk_layout, .board-scale { width: 100%; }
+.game-area.is-expanded .game-card, .game-area:fullscreen .game-card { width: min(90vw, calc(100vh - 190px), 1000px); min-width: min(90vw, 400px); }
+@media (max-width: 520px) { .game-area.is-expanded .game-card, .game-area:fullscreen .game-card { width: 100%; min-width: 0; } }
+/* Size tiles within the board instead of scaling and clipping them. */
+.llk_row { gap: 6px; }
+.llk_layout_img { flex: 0 0 calc((100% - 30px) / 6); width: calc((100% - 30px) / 6); min-width: 0; margin: 0; }
+.llk_row + .llk_row { margin-top: 6px; }
+.game-area:fullscreen, .game-area.is-expanded { width: 100vw; height: 100vh; max-width: none; padding: 16px; }
+.game-area:fullscreen .game-card, .game-area.is-expanded .game-card { width: 100%; height: 100%; min-width: 0; max-width: none; margin: 0; display: flex; flex-direction: column; }
+.game-area:fullscreen .board-frame, .game-area.is-expanded .board-frame { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.game-area:fullscreen .board-scale, .game-area.is-expanded .board-scale { width: min(100%, calc(100vh - 250px)); }
+@media (max-width: 520px) { .game-area:fullscreen .board-scale, .game-area.is-expanded .board-scale { width: min(100%, calc(100vh - 220px)); } }
+/* Zoom changes layout size rather than visually scaling into a clipped frame. */
+.board-frame { overflow: auto; display: flex; align-items: center; justify-content: safe center; }
+.board-scale { width: calc(100% * var(--board-zoom, 1)); flex: 0 0 auto; }
+.game-area:fullscreen .board-scale, .game-area.is-expanded .board-scale { width: calc(min(100%, 100vh - 250px) * var(--board-zoom, 1)); }
+@media (max-width: 520px) { .game-area:fullscreen .board-scale, .game-area.is-expanded .board-scale { width: calc(min(100%, 100vh - 220px) * var(--board-zoom, 1)); } }

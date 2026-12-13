@@ -233,7 +233,7 @@ const handleHealth = (board, gameState, imgSet, setGameState) => {
 }
 
 function GameBoard({ gameState, setGameState, soundEnabled, nextRound }) {
-  const clickSound = new Audio('llk-sound/678248mouse-click-sound-AudioTrimmer.mp3');
+  const clickSound = new Audio(`${process.env.PUBLIC_URL}/llk-sound/678248mouse-click-sound-AudioTrimmer.mp3`);
 
   const imgSet = useMemo(() => {
     const set = [];
@@ -338,7 +338,7 @@ function GameBoard({ gameState, setGameState, soundEnabled, nextRound }) {
               <img
                 key={id}
                 id={id}
-                src={src}
+                src={`${process.env.PUBLIC_URL}/${src}`}
                 className={isBorder ? '' : 'llk_layout_img'}
                 style={isBorder ? { width: 0, height: 0, display: 'none' } : {}}
                 alt=""
